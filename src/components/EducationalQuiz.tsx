@@ -55,8 +55,10 @@ export const EducationalQuiz: React.FC<EducationalQuizProps> = ({
     return [
       checkDomain('artumu', 'Copiloto ARTUμ (MuZero)'),
       checkDomain('aircraft', 'Ingeniero Aeroespacial'),
+      checkDomain('helicopter', 'Ingeniero Ala Rotatoria'),
       checkDomain('tank', 'Estratega de Blindados'),
       checkDomain('ship', 'Arquitecto Naval Aegis'),
+      checkDomain('missile', 'Arquitecto Misiles y Guía'),
     ];
   }, [answers]);
 
@@ -248,8 +250,10 @@ export const EducationalQuiz: React.FC<EducationalQuizProps> = ({
           { id: 'all', label: 'Todos los temas' },
           { id: 'artumu', label: 'Algoritmo ARTUμ' },
           { id: 'aircraft', label: 'Aviones' },
+          { id: 'helicopter', label: 'Helicópteros' },
           { id: 'tank', label: 'Tanques' },
           { id: 'ship', label: 'Barcos' },
+          { id: 'missile', label: 'Misiles' },
         ].map((tab) => {
           const active = topicFilter === tab.id;
           return (

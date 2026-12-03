@@ -3,12 +3,14 @@ import { VEHICLES } from '../vehicles';
 import { QUIZ_QUESTIONS } from '../quiz';
 
 describe('Military vehicle engineering dataset integrity', () => {
-  it('covers aircraft, tanks, and ships with multiple detailed platforms', () => {
+  it('covers aircraft, helicopters, tanks, ships, and missiles with multiple detailed platforms', () => {
     const domains = new Set(VEHICLES.map((v) => v.domain));
     expect(domains.has('aircraft')).toBe(true);
+    expect(domains.has('helicopter')).toBe(true);
     expect(domains.has('tank')).toBe(true);
     expect(domains.has('ship')).toBe(true);
-    expect(VEHICLES.length).toBe(6);
+    expect(domains.has('missile')).toBe(true);
+    expect(VEHICLES.length).toBe(10);
   });
 
   it('has unique vehicle IDs, valid component dependency references, and balanced mass shares', () => {
@@ -45,7 +47,7 @@ describe('Military vehicle engineering dataset integrity', () => {
 
   it('has valid quiz questions referencing real vehicle IDs when specified', () => {
     const validIds = new Set(VEHICLES.map((v) => v.id));
-    expect(QUIZ_QUESTIONS.length).toBeGreaterThanOrEqual(8);
+    expect(QUIZ_QUESTIONS.length).toBeGreaterThanOrEqual(12);
     for (const q of QUIZ_QUESTIONS) {
       expect(q.options.length).toBe(4);
       expect(q.correctIndex).toBeGreaterThanOrEqual(0);

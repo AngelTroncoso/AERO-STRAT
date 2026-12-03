@@ -81,8 +81,10 @@ export const EngineeringMatrix: React.FC<EngineeringMatrixProps> = ({ onInspectV
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
             {[
               { label: 'U-2S vs F-22A', a: 'u2s-dragon-lady', b: 'f22a-raptor' },
+              { label: 'Apache vs Black Hawk', a: 'ah64e-apache-guardian', b: 'uh60m-black-hawk' },
               { label: 'Abrams vs Leopard', a: 'm1a2-sepv3-abrams', b: 'leopard-2a7v' },
               { label: 'Burke vs Ford CVN', a: 'arleigh-burke-flight-iii', b: 'ford-cvn78' },
+              { label: 'Tomahawk vs Meteor', a: 'tomahawk-block-v', b: 'mbda-meteor-bvraam' },
             ].map((preset) => (
               <button
                 key={preset.label}
@@ -296,7 +298,7 @@ export const EngineeringMatrix: React.FC<EngineeringMatrixProps> = ({ onInspectV
 
         {/* Filters */}
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-          {(['all', 'aircraft', 'tank', 'ship'] as const).map((dom) => {
+          {(['all', 'aircraft', 'helicopter', 'tank', 'ship', 'missile'] as const).map((dom) => {
             const active = domainFilter === dom;
             return (
               <button

@@ -160,4 +160,68 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     explanation:
       'ARTUμ pondera el "lado bueno" (valor esperado de detección) contra el "lado oscuro" (riesgo de pérdida del U-2S). Cuando el jamming degrada la ganancia SAR y las amenazas SAM están cerca, MCTS favorece PASSIVE_ESM o EMCON.',
   },
+  {
+    id: 'q-heli-apache-longbow',
+    domain: 'helicopter',
+    vehicleId: 'ah64e-apache-guardian',
+    question:
+      '¿Qué ventaja táctica aporta situar el radar milimétrico AN/APG-78 Longbow por encima del rotor principal del AH-64E Apache?',
+    options: [
+      'Permite asomar únicamente el radomo sobre árboles o crestas (desenfilada) para escanear blindados sin exponer el fuselaje.',
+      'Sirve como paracaídas auxiliar si se detienen los turboejes T700.',
+      'Elimina la necesidad del rotor antipares de cola en X.',
+      'Aumenta la velocidad máxima del helicóptero a Mach 1.5.',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Al ubicarse por encima del disco rotor, el Longbow escanea todo el sector enemigo en banda milimétrica Ka manteniendo ocultos los motores y la cabina detrás del terreno.',
+  },
+  {
+    id: 'q-heli-uh60-dry',
+    domain: 'helicopter',
+    vehicleId: 'uh60m-black-hawk',
+    question:
+      '¿Qué característica clave de supervivencia incorpora la transmisión principal y cabeza de rotor del UH-60M Black Hawk?',
+    options: [
+      'Cabeza elastomérica libre de lubricación y transmisión capaz de seguir girando más de 30 minutos sin presión de aceite tras daño en combate.',
+      'Un reactor nuclear PWR bajo el piso de la cabina de tropa.',
+      'Asientos eyectables hacia arriba a través de las palas en giro.',
+      'Un solo rotor coaxial sin estabilizador trasero.',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Los cojinetes elastoméricos eliminan la lubricación líquida en el buje del rotor y el recubrimiento de la caja reductora principal soporta >30 minutos de marcha en seco para evacuar una zona hostil.',
+  },
+  {
+    id: 'q-missile-tomahawk',
+    domain: 'missile',
+    vehicleId: 'tomahawk-block-v',
+    question:
+      '¿Cómo logra el misil de crucero Tomahawk Block V volar a 30–50 m del suelo durante 1,600 km y mantener precisión métrica incluso si hay interferencia GPS?',
+    options: [
+      'Combinando navegación inercial (INS) corregida por perfil topográfico radar (TERCOM) y correlación óptica terminal (DSMAC).',
+      'Mediante un cable de fibra óptica desenrollado desde el destructor Arleigh Burke.',
+      'Siguiendo únicamente la estrella polar con un sextante mecánico.',
+      'Usando el booster sólido Mk 106 encendido durante las 2 horas completas de vuelo.',
+    ],
+    correctIndex: 0,
+    explanation:
+      'El booster Mk 106 solo impulsa el despegue 12 segundos; después el turbofán F107 navega con INS + radioaltímetro TERCOM y cámara DSMAC, además de enlace satelital bidireccional UHF.',
+  },
+  {
+    id: 'q-missile-meteor-ramjet',
+    domain: 'missile',
+    vehicleId: 'mbda-meteor-bvraam',
+    question:
+      '¿Por qué el misil aire-aire MBDA Meteor triplica la "Zona Sin Escape" (NEZ) frente a misiles de motor cohete sólido convencional?',
+    options: [
+      'Porque su estatorreactor regulable (TDR) quema combustible rico en boro con oxígeno del aire regulando el caudal hasta el impacto a >Mach 4.',
+      'Porque vuela más lento que un avión comercial para no gastar energía.',
+      'Porque no lleva buscador radar y se guía solo por sonido.',
+      'Porque despliega alas de planeo sub-sónicas de 31 metros como el U-2S.',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Mientras un cohete tradicional agota su propelente en pocos segundos y pierde velocidad al girar, el Ramjet TDR del Meteor modula el empuje durante todo el trayecto manteniendo energía cinética terminal supersónica.',
+  },
 ];

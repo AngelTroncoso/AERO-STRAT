@@ -5,9 +5,11 @@ import {
   Box,
   Compass,
   Eye,
+  Fan,
   Layers,
   Maximize2,
   Plane,
+  Rocket,
   ScanLine,
   Shield,
   SlidersHorizontal,
@@ -30,8 +32,10 @@ interface VehicleAnalyzerProps {
 
 const DOMAIN_ICONS: Record<VehicleDomain, React.ReactNode> = {
   aircraft: <Plane size={15} />,
+  helicopter: <Fan size={15} />,
   tank: <Shield size={15} />,
   ship: <Anchor size={15} />,
+  missile: <Rocket size={15} />,
 };
 
 export const VehicleAnalyzer: React.FC<VehicleAnalyzerProps> = ({
@@ -135,7 +139,7 @@ export const VehicleAnalyzer: React.FC<VehicleAnalyzerProps> = ({
             >
               Todos ({VEHICLES.length})
             </button>
-            {(['aircraft', 'tank', 'ship'] as VehicleDomain[]).map((domain) => {
+            {(['aircraft', 'helicopter', 'tank', 'ship', 'missile'] as VehicleDomain[]).map((domain) => {
               const active = domainFilter === domain;
               const info = DOMAIN_LABELS[domain];
               return (

@@ -281,6 +281,178 @@ function getPartGeometry(
     };
   }
 
+  if (vehicle.domain === 'helicopter') {
+    if (id.includes('main-rotor')) {
+      const blade = new THREE.BoxGeometry(6.8, 0.05, 0.28);
+      const bladeCross = new THREE.BoxGeometry(0.28, 0.05, 6.8);
+      return {
+        geometries: [
+          { geo: blade, pos: [0, 0, 0] },
+          { geo: bladeCross, pos: [0, 0, 0] },
+        ],
+        basePos: [-0.2, 1.32, 0],
+        explodeVec: [0, 1.45, 0],
+        metalness: 0.45,
+        roughness: 0.48,
+      };
+    }
+    if (id.includes('longbow') || id.includes('rotor-head')) {
+      const dome = new THREE.CylinderGeometry(0.45, 0.45, 0.34, 20);
+      return {
+        geometries: [{ geo: dome, pos: [0, 0, 0] }],
+        basePos: [-0.2, 1.62, 0],
+        explodeVec: [0, 2.05, 0],
+        metalness: 0.42,
+        roughness: 0.44,
+      };
+    }
+    if (id.includes('mtads') || id.includes('glass-cockpit')) {
+      const nose = new THREE.SphereGeometry(0.42, 18, 14);
+      return {
+        geometries: [{ geo: nose, pos: [0, 0, 0] }],
+        basePos: [-2.25, -0.02, 0],
+        explodeVec: [-1.75, 0.2, 0],
+        metalness: 0.68,
+        roughness: 0.25,
+      };
+    }
+    if (id.includes('stub-wings')) {
+      const wing = new THREE.BoxGeometry(0.75, 0.12, 2.8);
+      return {
+        geometries: [{ geo: wing, pos: [0, 0, 0] }],
+        basePos: [-0.35, -0.18, 0],
+        explodeVec: [0, -1.15, 0],
+        metalness: 0.55,
+        roughness: 0.42,
+      };
+    }
+    if (id.includes('t700')) {
+      const pod = new THREE.CylinderGeometry(0.24, 0.26, 1.35, 18);
+      return {
+        geometries: [
+          { geo: pod, pos: [0, 0, 0.58], rot: [0, 0, Math.PI / 2] },
+          { geo: pod.clone(), pos: [0, 0, -0.58], rot: [0, 0, Math.PI / 2] },
+        ],
+        basePos: [0.35, 0.52, 0],
+        explodeVec: [0.45, 0.75, 0.7],
+        metalness: 0.85,
+        roughness: 0.28,
+      };
+    }
+    if (id.includes('tail-rotor')) {
+      const boom = new THREE.CylinderGeometry(0.18, 0.28, 2.6, 16);
+      const fin = new THREE.BoxGeometry(0.55, 1.05, 0.1);
+      const tailBlades = new THREE.BoxGeometry(0.1, 1.15, 0.12);
+      return {
+        geometries: [
+          { geo: boom, pos: [0, 0, 0], rot: [0, 0, Math.PI / 2] },
+          { geo: fin, pos: [1.15, 0.42, 0] },
+          { geo: tailBlades, pos: [1.15, 0.55, 0.16] },
+        ],
+        basePos: [1.95, 0.18, 0],
+        explodeVec: [1.85, 0.35, 0],
+        metalness: 0.52,
+        roughness: 0.45,
+      };
+    }
+    if (id.includes('airframe') || id.includes('cabin-frame')) {
+      const body = new THREE.BoxGeometry(3.2, 0.92, 1.05);
+      return {
+        geometries: [{ geo: body, pos: [0, 0, 0] }],
+        basePos: [-0.45, 0.02, 0],
+        explodeVec: [0, 0, 0],
+        metalness: 0.48,
+        roughness: 0.52,
+      };
+    }
+    const sub = new THREE.BoxGeometry(0.75, 0.36, 0.62);
+    return {
+      geometries: [{ geo: sub, pos: [0, 0, 0] }],
+      basePos: [comp.explodeOffset.x / 100, -comp.explodeOffset.y / 140, ((index % 3) - 1) * 0.35],
+      explodeVec: [comp.explodeOffset.x / 75, -comp.explodeOffset.y / 65, ((index % 3) - 1) * 0.55],
+      metalness: 0.65,
+      roughness: 0.36,
+    };
+  }
+
+  if (vehicle.domain === 'missile') {
+    if (id.includes('radome') || id.includes('dsmac')) {
+      const nose = new THREE.ConeGeometry(0.38, 1.2, 24);
+      return {
+        geometries: [{ geo: nose, pos: [0, 0, 0], rot: [0, 0, Math.PI / 2] }],
+        basePos: [-3.0, 0, 0],
+        explodeVec: [-1.85, 0, 0],
+        metalness: 0.28,
+        roughness: 0.38,
+      };
+    }
+    if (id.includes('folding-wings')) {
+      const wing = new THREE.BoxGeometry(0.55, 0.06, 3.6);
+      return {
+        geometries: [{ geo: wing, pos: [0, 0, 0] }],
+        basePos: [-0.15, 0, 0],
+        explodeVec: [0, 1.25, 0],
+        metalness: 0.62,
+        roughness: 0.38,
+      };
+    }
+    if (id.includes('ramjet-intakes')) {
+      const duct = new THREE.BoxGeometry(2.1, 0.24, 0.24);
+      return {
+        geometries: [
+          { geo: duct, pos: [0, -0.34, 0.26] },
+          { geo: duct.clone(), pos: [0, -0.34, -0.26] },
+        ],
+        basePos: [0.35, 0, 0],
+        explodeVec: [0, -1.2, 0.65],
+        metalness: 0.78,
+        roughness: 0.3,
+      };
+    }
+    if (id.includes('tail-fins')) {
+      const finV = new THREE.BoxGeometry(0.65, 1.35, 0.05);
+      const finH = new THREE.BoxGeometry(0.65, 0.05, 1.35);
+      return {
+        geometries: [
+          { geo: finV, pos: [0, 0, 0] },
+          { geo: finH, pos: [0, 0, 0] },
+        ],
+        basePos: [2.55, 0, 0],
+        explodeVec: [1.55, 0.85, 0],
+        metalness: 0.68,
+        roughness: 0.36,
+      };
+    }
+    if (id.includes('booster') || id.includes('combustor') || id.includes('f107')) {
+      const eng = new THREE.CylinderGeometry(0.36, 0.32, 1.35, 24);
+      return {
+        geometries: [{ geo: eng, pos: [0, 0, 0], rot: [0, 0, Math.PI / 2] }],
+        basePos: [2.25, 0, 0],
+        explodeVec: [1.85, 0, 0],
+        metalness: 0.88,
+        roughness: 0.24,
+      };
+    }
+    if (id.includes('airframe') || id.includes('titanium-body')) {
+      const body = new THREE.CylinderGeometry(0.38, 0.38, 4.8, 24);
+      return {
+        geometries: [{ geo: body, pos: [0, 0, 0], rot: [0, 0, Math.PI / 2] }],
+        basePos: [0, 0, 0],
+        explodeVec: [0, 0, 0],
+        metalness: 0.6,
+        roughness: 0.38,
+      };
+    }
+    const section = new THREE.CylinderGeometry(0.35, 0.35, 0.72, 20);
+    return {
+      geometries: [{ geo: section, pos: [0, 0, 0], rot: [0, 0, Math.PI / 2] }],
+      basePos: [-1.8 + (index % 5) * 0.82, 0, 0],
+      explodeVec: [comp.explodeOffset.x / 70, -comp.explodeOffset.y / 65, ((index % 3) - 1) * 0.55],
+      metalness: 0.72,
+      roughness: 0.32,
+    };
+  }
+
   // Naval ships
   const isCarrier = vehicle.id === 'ford-cvn78';
   if (id.includes('hull')) {

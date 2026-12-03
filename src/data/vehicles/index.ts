@@ -1,12 +1,16 @@
 import type { SubsystemCategory, VehicleDomain, VehicleModel } from '../../types/engineering';
 import { AIRCRAFT_VEHICLES } from './aircraft';
+import { HELICOPTER_VEHICLES } from './helicopters';
 import { TANK_VEHICLES } from './tanks';
 import { SHIP_VEHICLES } from './ships';
+import { MISSILE_VEHICLES } from './missiles';
 
 export const VEHICLES: VehicleModel[] = [
   ...AIRCRAFT_VEHICLES,
+  ...HELICOPTER_VEHICLES,
   ...TANK_VEHICLES,
   ...SHIP_VEHICLES,
+  ...MISSILE_VEHICLES,
 ];
 
 export const DOMAIN_LABELS: Record<VehicleDomain, { label: string; badge: string; description: string }> = {
@@ -14,6 +18,11 @@ export const DOMAIN_LABELS: Record<VehicleDomain, { label: string; badge: string
     label: 'Aviones',
     badge: 'AEROESPACIAL',
     description: 'Plataformas estratosféricas y cazas furtivos de 5.ª generación',
+  },
+  helicopter: {
+    label: 'Helicópteros',
+    badge: 'ALA ROTATORIA',
+    description: 'Helicópteros de ataque pesado y asalto aéreo táctico',
   },
   tank: {
     label: 'Tanques',
@@ -24,6 +33,11 @@ export const DOMAIN_LABELS: Record<VehicleDomain, { label: string; badge: string
     label: 'Barcos',
     badge: 'NAVAL',
     description: 'Escoltas antimisil Aegis y superportaaviones de propulsión nuclear',
+  },
+  missile: {
+    label: 'Misiles',
+    badge: 'GUIADO & PROPULSIÓN',
+    description: 'Misiles de crucero subsónicos y misiles aire-aire supersónicos Ramjet',
   },
 };
 

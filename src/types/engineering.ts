@@ -1,4 +1,4 @@
-export type VehicleDomain = 'aircraft' | 'tank' | 'ship';
+export type VehicleDomain = 'aircraft' | 'helicopter' | 'tank' | 'ship' | 'missile';
 
 export type SubsystemCategory =
   | 'propulsion'
